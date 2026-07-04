@@ -162,6 +162,8 @@ public class EventHandler {
     public static void livingHurtEvent(LivingHurtEvent e) {
         if (e.getEntity().level.isClientSide)
             return;
+        if (e.getSource() instanceof DamageUtil.SpellDamageSource)
+            return;
         if (e.getSource().getEntity() instanceof LivingEntity livingUser) {
             if (livingUser instanceof Player)
                 return;
